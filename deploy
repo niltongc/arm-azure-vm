@@ -1,0 +1,15 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+  echo "Use: ./deploy <RESOURCE_GROUP_NAME>"
+  exit 1
+fi
+
+RESOURCE_GROUP_NAME=$1
+
+# create resource group
+az group create --name "$RESOURCE_GROUP_NAME" --location westeurope
+
+az deployment group create \
+  --resource-group "$RESOURCE_GROUP_NAME" \
+  --template-file main.json
